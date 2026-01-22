@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elements with MSK | Complete Periodic Table</title>
+  <link rel="icon" type="image/png" href="images.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    :root {
+      --alkali-metal: #e74c3c;
+      --alkaline-earth: #f39c12;
+      --transition-metal: #f1c40f;
+      --basic-metal: #2ecc71;
+      --semimetal: #3498db;
+      --nonmetal: #9b59b6;
+      --noble-gas: #8e44ad;
+      --lanthanide: #16a085;
+      --actinide: #27ae60;
+      --unknown: #95a5a6;
+      --light: #ecf0f1;
+      --dark: #2c3e50;
+      --gradient-1: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      --gradient-2: linear-gradient(135deg, #ff6b6b 0%, #ffcc00 100%);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background: #f8f9fa;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(44, 62, 80, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo i {
+      color: var(--semimetal);
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-1);
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 1rem 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: float 20s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-50px, -50px) rotate(360deg); }
+    }
+
+    .hero-content {
+      text-align: center;
+      color: white;
+      z-index: 1;
+      max-width: 800px;
+      padding: 2rem;
+      width: 100%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s ease;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+      animation: fadeUp 1s ease 0.2s both;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--gradient-2);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      transition: var(--transition);
+      animation: fadeUp 1s ease 0.4s both;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: clamp(4rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      margin-bottom: clamp(2rem, 5vw, 3rem);
+      position: relative;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(80px, 20vw, 100px);
+      height: 4px;
+      background: var(--gradient-2);
+      border-radius: 2px;
+    }
+
+    .card {
+      background: white;
+      border-radius: clamp(10px, 3vw, 15px);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      margin-bottom: 2rem;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ===== COMPLETE ELEMENTS GRID ===== */
+    .complete-elements {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .element-item {
+      background: white;
+      border-radius: 10px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      cursor: pointer;
+      border-left: 5px solid;
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .element-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .element-number {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.7;
+    }
+
+    .element-symbol {
+      font-size: clamp(1.8rem, 4vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      text-align: center;
+    }
+
+    .element-name {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      text-align: center;
+    }
+
+    .element-weight {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .element-category {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+      background: #eee;
+      display: inline-block;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    /* Element category colors */
+    .alkali-metal { border-color: var(--alkali-metal); }
+    .alkaline-earth { border-color: var(--alkaline-earth); }
+    .transition-metal { border-color: var(--transition-metal); }
+    .basic-metal { border-color: var(--basic-metal); }
+    .semimetal { border-color: var(--semimetal); }
+    .nonmetal { border-color: var(--nonmetal); }
+    .noble-gas { border-color: var(--noble-gas); }
+    .lanthanide { border-color: var(--lanthanide); }
+    .actinide { border-color: var(--actinide); }
+    .unknown { border-color: var(--unknown); }
+
+    /* ===== FILTER CONTROLS ===== */
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.2rem;
+      border: 2px solid;
+      background: white;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: clamp(0.8rem, 2vw, 0.9rem);
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      color: white;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Filter button colors */
+    .filter-btn[data-category="all"] { border-color: var(--dark); color: var(--dark); }
+    .filter-btn[data-category="all"].active { background: var(--dark); color: white; }
+    
+    .filter-btn[data-category="alkali-metal"] { border-color: var(--alkali-metal); color: var(--alkali-metal); }
+    .filter-btn[data-category="alkali-metal"].active { background: var(--alkali-metal); color: white; }
+    
+    .filter-btn[data-category="alkaline-earth"] { border-color: var(--alkaline-earth); color: var(--alkaline-earth); }
+    .filter-btn[data-category="alkaline-earth"].active { background: var(--alkaline-earth); color: white; }
+    
+    .filter-btn[data-category="transition-metal"] { border-color: var(--transition-metal); color: var(--transition-metal); }
+    .filter-btn[data-category="transition-metal"].active { background: var(--transition-metal); color: white; }
+    
+    .filter-btn[data-category="nonmetal"] { border-color: var(--nonmetal); color: var(--nonmetal); }
+    .filter-btn[data-category="nonmetal"].active { background: var(--nonmetal); color: white; }
+
+    /* ===== REAL PERIODIC TABLE LAYOUT ===== */
+    .periodic-table-container {
+      overflow-x: auto;
+      padding: 1rem 0;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .periodic-table {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(30px, 1fr));
+      gap: 2px;
+      margin: 0 auto;
+      position: relative;
+      min-width: 800px;
+      padding: 10px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Main table cells */
+    .pt-element {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.1);
+      padding: 2px;
+      min-height: 35px;
+    }
+
+    .pt-element.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+      visibility: hidden;
+    }
+
+    .pt-element:hover:not(.empty) {
+      transform: scale(1.1);
+      z-index: 10;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .pt-symbol {
+      font-weight: 700;
+      font-size: clamp(0.8rem, 2vw, 1.2rem);
+      margin-bottom: 1px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .pt-number {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      font-size: clamp(0.5rem, 1.2vw, 0.7rem);
+      font-weight: 600;
+    }
+
+    .pt-name {
+      font-size: clamp(0.4rem, 1vw, 0.6rem);
+      text-align: center;
+      margin-top: 1px;
+      display: none;
+    }
+
+    .pt-weight {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      font-size: clamp(0.4rem, 1vw, 0.6rem);
+      opacity: 0.7;
+    }
+
+    /* Lanthanide and Actinide rows */
+    .f-block-container {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(30px, 1fr));
+      gap: 2px;
+      margin-top: 15px;
+      position: relative;
+      left: 0;
+      min-width: 800px;
+      padding: 10px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .f-block-label {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--dark);
+      font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+    }
+
+    /* ===== DETAIL MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 15px;
+      padding: clamp(1.5rem, 4vw, 2rem);
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(50px);
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark);
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #eee;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .modal-header {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .modal-symbol {
+      font-size: clamp(2.5rem, 6vw, 3rem);
+      font-weight: 700;
+      width: clamp(70px, 15vw, 80px);
+      height: clamp(70px, 15vw, 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .modal-info h2 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-category {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: clamp(0.8rem, 2vw, 0.9rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin: 2rem 0;
+      }
+    }
+
+    .modal-section h3 {
+      color: var(--dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: clamp(1.1rem, 3vw, 1.2rem);
+    }
+
+    .property-list {
+      list-style: none;
+    }
+
+    .property-list li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #eee;
+      padding-bottom: 0.5rem;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    .property-list .label {
+      font-weight: 600;
+      color: #666;
+    }
+
+    .property-list .value {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .discovery-info {
+      grid-column: 1 / -1;
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: clamp(3rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem) 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: clamp(2rem, 4vw, 3rem);
+    }
+
+    .footer-section h3 {
+      font-size: clamp(1.3rem, 3vw, 1.5rem);
+      margin-bottom: 1.5rem;
+      color: var(--light);
+    }
+
+    .footer-section p {
+      opacity: 0.8;
+      margin-bottom: 1rem;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 1.2rem;
+    }
+
+    .social-links a:hover {
+      background: var(--semimetal);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 3rem;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      opacity: 0.7;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1200px) {
+      .periodic-table {
+        min-width: 700px;
+      }
+      
+      .f-block-container {
+        min-width: 700px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(44, 62, 80, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0;
+        display: none;
+        box-shadow: var(--shadow);
+        z-index: 999;
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .nav-links li {
+        width: 100%;
+      }
+      
+      .nav-links a {
+        display: block;
+        padding: 1rem;
+        border-radius: 0;
+        text-align: center;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .hero {
+        padding-top: 8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.8rem 1rem;
+      }
+      
+      .logo {
+        font-size: 1.3rem;
+      }
+      
+      .hero {
+        padding: 5rem 1rem 1rem;
+      }
+      
+      .card {
+        padding: 1.5rem;
+      }
+      
+      .filter-controls {
+        padding: 1rem;
+        gap: 0.5rem;
+      }
+      
+      .filter-btn {
+        padding: 0.4rem 1rem;
+        flex: 1 0 calc(50% - 0.5rem);
+        min-width: 0;
+      }
+      
+      .legend {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .legend-item {
+        width: 100%;
+        max-width: 200px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .complete-elements {
+        grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+      }
+      
+      .element-item {
+        padding: 1rem;
+        min-height: 130px;
+      }
+      
+      .search-bar {
+        padding: 0.8rem 1rem 0.8rem 2.5rem;
+        font-size: 1rem;
+      }
+      
+      .search-icon {
+        left: 1rem;
+      }
+      
+      .pt-name {
+        display: none;
+      }
+      
+      .pt-element {
+        font-size: 0.5rem;
+      }
+      
+      .pt-symbol {
+        font-size: 0.7rem;
+      }
+      
+      .periodic-table {
+        min-width: 500px;
+        gap: 1px;
+      }
+      
+      .f-block-container {
+        min-width: 500px;
+        gap: 1px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .complete-elements {
+        grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
+      }
+      
+      .element-symbol {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* ===== UTILITY CLASSES ===== */
+    .highlight {
+      background: var(--gradient-2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .mb-1 { margin-bottom: 1rem; }
+    .mb-2 { margin-bottom: 2rem; }
+    .mb-3 { margin-bottom: 3rem; }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 45px;
+      height: 45px;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-container {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      position: relative;
+      width: 100%;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      transition: var(--transition);
+      padding-left: 3rem;
+    }
+
+    .search-bar:focus {
+      outline: none;
+      border-color: var(--semimetal);
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #777;
+      font-size: 1.2rem;
+    }
+
+    /* ===== LOADING ANIMATION ===== */
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: var(--dark);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(0,0,0,0.1);
+      border-radius: 50%;
+      border-top-color: var(--semimetal);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Periodic Table Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      font-size: clamp(0.7rem, 2vw, 0.85rem);
+    }
+
+    .legend-color {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+    }
+
+    /* ===== TOUCH FRIENDLY ===== */
+    @media (hover: none) and (pointer: coarse) {
+      .element-item:hover,
+      .pt-element:hover,
+      .filter-btn:hover,
+      .nav-links a:hover,
+      .cta-button:hover,
+      .social-links a:hover,
+      .back-to-top:hover {
+        transform: none;
+      }
+      
+      .element-item:active,
+      .pt-element:active {
+        transform: scale(0.98);
+      }
+      
+      .filter-btn:active {
+        background-color: #f0f0f0;
+      }
+      
+      .cta-button:active {
+        transform: scale(0.98);
+      }
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      .navbar,
+      .mobile-menu-btn,
+      .back-to-top,
+      .cta-button,
+      .social-links,
+      .search-container,
+      .filter-controls {
+        display: none !important;
+      }
+      
+      .hero {
+        min-height: auto;
+        padding: 2rem 1rem;
+      }
+      
+      .section {
+        padding: 2rem 1rem;
+        break-inside: avoid;
+      }
+      
+      .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+      
+      .element-item {
+        break-inside: avoid;
+      }
+      
+      .footer {
+        background: white;
+        color: black;
+        border-top: 2px solid #333;
+      }
+      
+      .copyright {
+        border-top: 1px solid #333;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-atom"></i>
+      Elements With<span class="highlight">MSK</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#all-elements">All Elements</a></li>
+      <li><a href="#periodic">Periodic Table</a></li>
+      <li><a href="https://sandaru119.github.io/SandaruDissanayaka/">About Me</a></li>
+    </ul>
+    <button class="mobile-menu-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content fade-in">
+      <h1>Complete <span class="highlight">Periodic Table</span></h1>
+      <p>Explore all 118 chemical elements with detailed information, properties, and real-world applications. From Hydrogen to Oganesson, discover the building blocks of our universe.</p>
+      <a href="#all-elements" class="cta-button">
+        <i class="fas fa-search"></i> Explore All Elements
+      </a>
+    </div>
+  </section>
+
+  <!-- All Elements Section -->
+  <section id="all-elements" class="section">
+    <h2 class="section-title">All 118 Elements</h2>
+    
+    <div class="card fade-in">
+      <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-bar" id="elementSearch" placeholder="Search elements by name, symbol, or atomic number...">
+      </div>
+      
+      <div class="filter-controls">
+        <button class="filter-btn active" data-category="all">All Elements</button>
+        <button class="filter-btn" data-category="alkali-metal">Alkali Metals</button>
+        <button class="filter-btn" data-category="alkaline-earth">Alkaline Earth</button>
+        <button class="filter-btn" data-category="transition-metal">Transition Metals</button>
+        <button class="filter-btn" data-category="nonmetal">Nonmetals</button>
+        <button class="filter-btn" data-category="noble-gas">Noble Gases</button>
+        <button class="filter-btn" data-category="semimetal">Semimetals</button>
+        <button class="filter-btn" data-category="lanthanide">Lanthanides</button>
+        <button class="filter-btn" data-category="actinide">Actinides</button>
+      </div>
+      
+      <div class="complete-elements" id="elementsContainer">
+        <!-- All 118 elements will be generated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Periodic Table Section -->
+  <section id="periodic" class="section" style="background: #f5f7fa;">
+    <h2 class="section-title">Interactive Periodic Table</h2>
+    <div class="card fade-in">
+      <p class="mb-3 text-center">The periodic table organizes elements based on atomic structure and chemical properties. Click any element for detailed information.</p>
+      
+      <div class="periodic-table-container">
+        <div class="periodic-table" id="periodicTable">
+          <!-- Periodic table will be generated by JavaScript -->
+        </div>
+      </div>
+      
+      <div class="legend">
+        <div class="legend-item"><div class="legend-color" style="background: var(--alkali-metal);"></div> Alkali Metals</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--alkaline-earth);"></div> Alkaline Earth</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--transition-metal);"></div> Transition Metals</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--basic-metal);"></div> Basic Metals</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--semimetal);"></div> Semimetals</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--nonmetal);"></div> Nonmetals</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--noble-gas);"></div> Noble Gases</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--lanthanide);"></div> Lanthanides</div>
+        <div class="legend-item"><div class="legend-color" style="background: var(--actinide);"></div> Actinides</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Elements With<span class="highlight"> MSK</span></h3>
+        <p>Comprehensive chemistry education platform with complete information on all 118 chemical elements.</p>
+        <div class="social-links">
+          <a href="https://wa.me/94729934162" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://web.facebook.com/profile.php?id=61561221124484" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/sandaru__dissanayaka/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://sandaru119.github.io/SandaruDissanayaka/" target="_blank" aria-label="google"><i class="fab fa-google"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Element Categories</h3>
+        <p>Alkali Metals (6)</p>
+        <p>Alkaline Earth (6)</p>
+        <p>Transition Metals (38)</p>
+        <p>Nonmetals (19)</p>
+        <p>Noble Gases (7)</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact & Support</h3>
+        <p><i class="fas fa-envelope"></i> sandarudissanayaka896@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +94 72 993 4162</p>
+        <p><i class="fas fa-map-marker-alt"></i> 1050/E/1, Daluggala Waththa, Ragama.</p>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2026 Elements With MSK. All rights reserved.</p>
+      <p>Created <i class="fas fa-heart" style="color: #e74c3c;"></i> by Sandaru Dissanayaka</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Element Detail Modal -->
+  <div class="modal-overlay" id="elementModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()" aria-label="Close modal">&times;</button>
+      <div id="modalContent">
+        <!-- Dynamic content will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== COMPLETE ELEMENTS DATABASE =====
+    const elementsDatabase = {
+      1: { name: "Hydrogen", symbol: "H", number: 1, weight: "1.008", category: "nonmetal", color: "var(--nonmetal)", description: "The lightest and most abundant element in the universe.", group: 1, period: 1, block: "s", state: "Gas", melting: "-259.16°C", boiling: "-252.87°C", density: "0.08988 g/L", discovered: "1766", discoverer: "Henry Cavendish", uses: ["Fuel for rockets", "Ammonia production", "Hydrogenation of fats"], properties: ["Lightest element", "Highly flammable", "Forms diatomic molecules"] },
+      2: { name: "Helium", symbol: "He", number: 2, weight: "4.0026", category: "noble-gas", color: "var(--noble-gas)", description: "A noble gas that is colorless, odorless, and non-toxic.", group: 18, period: 1, block: "s", state: "Gas", melting: "-272.20°C", boiling: "-268.93°C", density: "0.1786 g/L", discovered: "1868", discoverer: "Pierre Janssen", uses: ["Cooling superconducting magnets", "Balloons and airships", "Deep-sea diving"], properties: ["Inert and non-reactive", "Lowest boiling point", "Second lightest element"] },
+      3: { name: "Lithium", symbol: "Li", number: 3, weight: "6.94", category: "alkali-metal", color: "var(--alkali-metal)", description: "The lightest metal and the least dense solid element.", group: 1, period: 2, block: "s", state: "Solid", melting: "180.54°C", boiling: "1342°C", density: "0.534 g/cm³", discovered: "1817", discoverer: "Johan August Arfwedson", uses: ["Lithium-ion batteries", "Psychiatric medication", "Ceramics and glass"], properties: ["Lightest metal", "Highly reactive with water", "Soft, silvery-white metal"] },
+      4: { name: "Beryllium", symbol: "Be", number: 4, weight: "9.0122", category: "alkaline-earth", color: "var(--alkaline-earth)", description: "A lightweight but strong metal with a high melting point.", group: 2, period: 2, block: "s", state: "Solid", melting: "1287°C", boiling: "2469°C", density: "1.85 g/cm³", discovered: "1798", discoverer: "Louis Nicolas Vauquelin", uses: ["Aerospace structural material", "X-ray windows", "Nuclear reactors"], properties: ["Very stiff and lightweight", "High melting point", "Good thermal conductivity"] },
+      5: { name: "Boron", symbol: "B", number: 5, weight: "10.81", category: "semimetal", color: "var(--semimetal)", description: "A metalloid essential for plant growth.", group: 13, period: 2, block: "p", state: "Solid", melting: "2076°C", boiling: "3927°C", density: "2.34 g/cm³", discovered: "1808", discoverer: "Joseph Louis Gay-Lussac", uses: ["Borosilicate glass", "Detergents and bleaches", "Neutron absorber"], properties: ["Very high melting point", "Harder than most metals", "Poor electrical conductor"] },
+      6: { name: "Carbon", symbol: "C", number: 6, weight: "12.011", category: "nonmetal", color: "var(--nonmetal)", description: "The basis of all organic chemistry.", group: 14, period: 2, block: "p", state: "Solid", melting: "3550°C", boiling: "4027°C", density: "2.267 g/cm³", discovered: "Ancient", discoverer: "Known since ancient times", uses: ["Steel production", "Pencils (graphite)", "Jewelry (diamond)"], properties: ["Forms more compounds than any other", "Four allotropes", "Basis of organic chemistry"] },
+      7: { name: "Nitrogen", symbol: "N", number: 7, weight: "14.007", category: "nonmetal", color: "var(--nonmetal)", description: "A colorless, odorless gas that makes up 78% of Earth's atmosphere.", group: 15, period: 2, block: "p", state: "Gas", melting: "-210.00°C", boiling: "-195.79°C", density: "1.251 g/L", discovered: "1772", discoverer: "Daniel Rutherford", uses: ["Fertilizers", "Food preservation", "Cryogenics"], properties: ["Makes up 78% of atmosphere", "Inert diatomic gas", "Essential for amino acids"] },
+      8: { name: "Oxygen", symbol: "O", number: 8, weight: "15.999", category: "nonmetal", color: "var(--nonmetal)", description: "A reactive nonmetal essential for respiration.", group: 16, period: 2, block: "p", state: "Gas", melting: "-218.79°C", boiling: "-182.95°C", density: "1.429 g/L", discovered: "1774", discoverer: "Joseph Priestley", uses: ["Medical oxygen therapy", "Steel production", "Water treatment"], properties: ["Most abundant in Earth's crust", "Supports combustion", "Essential for respiration"] },
+      9: { name: "Fluorine", symbol: "F", number: 9, weight: "18.998", category: "nonmetal", color: "var(--nonmetal)", description: "The most electronegative and reactive of all elements.", group: 17, period: 2, block: "p", state: "Gas", melting: "-219.67°C", boiling: "-188.11°C", density: "1.696 g/L", discovered: "1886", discoverer: "Henri Moissan", uses: ["Toothpaste", "Refrigerants", "Non-stick coatings"], properties: ["Most electronegative", "Extremely reactive", "Pale yellow gas"] },
+      10: { name: "Neon", symbol: "Ne", number: 10, weight: "20.180", category: "noble-gas", color: "var(--noble-gas)", description: "A noble gas that gives characteristic red-orange glow.", group: 18, period: 2, block: "p", state: "Gas", melting: "-248.59°C", boiling: "-246.08°C", density: "0.9002 g/L", discovered: "1898", discoverer: "William Ramsay", uses: ["Advertising signs", "High-voltage indicators", "Cryogenic refrigerant"], properties: ["Inert noble gas", "Characteristic red-orange glow", "Very low reactivity"] }
+    };
+
+    // ===== REAL PERIODIC TABLE LAYOUT =====
+    const periodicTableLayout = [
+      [1, 1, 1], [1, 18, 2],
+      [2, 1, 3], [2, 2, 4], [2, 13, 5], [2, 14, 6], [2, 15, 7], [2, 16, 8], [2, 17, 9], [2, 18, 10],
+      [3, 1, 11], [3, 2, 12], [3, 13, 13], [3, 14, 14], [3, 15, 15], [3, 16, 16], [3, 17, 17], [3, 18, 18],
+      [4, 1, 19], [4, 2, 20], [4, 3, 21], [4, 4, 22], [4, 5, 23], [4, 6, 24], [4, 7, 25], [4, 8, 26], [4, 9, 27], [4, 10, 28], [4, 11, 29], [4, 12, 30], [4, 13, 31], [4, 14, 32], [4, 15, 33], [4, 16, 34], [4, 17, 35], [4, 18, 36],
+      [5, 1, 37], [5, 2, 38], [5, 3, 39], [5, 4, 40], [5, 5, 41], [5, 6, 42], [5, 7, 43], [5, 8, 44], [5, 9, 45], [5, 10, 46], [5, 11, 47], [5, 12, 48], [5, 13, 49], [5, 14, 50], [5, 15, 51], [5, 16, 52], [5, 17, 53], [5, 18, 54],
+      [6, 1, 55], [6, 2, 56], [6, 3, 57], [6, 4, 72], [6, 5, 73], [6, 6, 74], [6, 7, 75], [6, 8, 76], [6, 9, 77], [6, 10, 78], [6, 11, 79], [6, 12, 80], [6, 13, 81], [6, 14, 82], [6, 15, 83], [6, 16, 84], [6, 17, 85], [6, 18, 86],
+      [7, 1, 87], [7, 2, 88], [7, 3, 89], [7, 4, 104], [7, 5, 105], [7, 6, 106], [7, 7, 107], [7, 8, 108], [7, 9, 109], [7, 10, 110], [7, 11, 111], [7, 12, 112], [7, 13, 113], [7, 14, 114], [7, 15, 115], [7, 16, 116], [7, 17, 117], [7, 18, 118]
+    ];
+
+    // Lanthanides and Actinides rows
+    const fBlockElements = {
+      lanthanides: [
+        [57, "La", "Lanthanum", "138.91", "lanthanide"],
+        [58, "Ce", "Cerium", "140.12", "lanthanide"],
+        [59, "Pr", "Praseodymium", "140.91", "lanthanide"],
+        [60, "Nd", "Neodymium", "144.24", "lanthanide"],
+        [61, "Pm", "Promethium", "145", "lanthanide"],
+        [62, "Sm", "Samarium", "150.36", "lanthanide"],
+        [63, "Eu", "Europium", "151.96", "lanthanide"],
+        [64, "Gd", "Gadolinium", "157.25", "lanthanide"],
+        [65, "Tb", "Terbium", "158.93", "lanthanide"],
+        [66, "Dy", "Dysprosium", "162.50", "lanthanide"],
+        [67, "Ho", "Holmium", "164.93", "lanthanide"],
+        [68, "Er", "Erbium", "167.26", "lanthanide"],
+        [69, "Tm", "Thulium", "168.93", "lanthanide"],
+        [70, "Yb", "Ytterbium", "173.05", "lanthanide"],
+        [71, "Lu", "Lutetium", "174.97", "lanthanide"]
+      ],
+      actinides: [
+        [89, "Ac", "Actinium", "227", "actinide"],
+        [90, "Th", "Thorium", "232.04", "actinide"],
+        [91, "Pa", "Protactinium", "231.04", "actinide"],
+        [92, "U", "Uranium", "238.03", "actinide"],
+        [93, "Np", "Neptunium", "237", "actinide"],
+        [94, "Pu", "Plutonium", "244", "actinide"],
+        [95, "Am", "Americium", "243", "actinide"],
+        [96, "Cm", "Curium", "247", "actinide"],
+        [97, "Bk", "Berkelium", "247", "actinide"],
+        [98, "Cf", "Californium", "251", "actinide"],
+        [99, "Es", "Einsteinium", "252", "actinide"],
+        [100, "Fm", "Fermium", "257", "actinide"],
+        [101, "Md", "Mendelevium", "258", "actinide"],
+        [102, "No", "Nobelium", "259", "actinide"],
+        [103, "Lr", "Lawrencium", "262", "actinide"]
+      ]
+    };
+
+    // Complete elements list for the grid view
+    const elementsList = [
+      {num: 1, symbol: "H", name: "Hydrogen", weight: "1.008", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 2, symbol: "He", name: "Helium", weight: "4.0026", category: "noble-gas", color: "var(--noble-gas)"},
+      {num: 3, symbol: "Li", name: "Lithium", weight: "6.94", category: "alkali-metal", color: "var(--alkali-metal)"},
+      {num: 4, symbol: "Be", name: "Beryllium", weight: "9.0122", category: "alkaline-earth", color: "var(--alkaline-earth)"},
+      {num: 5, symbol: "B", name: "Boron", weight: "10.81", category: "semimetal", color: "var(--semimetal)"},
+      {num: 6, symbol: "C", name: "Carbon", weight: "12.011", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 7, symbol: "N", name: "Nitrogen", weight: "14.007", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 8, symbol: "O", name: "Oxygen", weight: "15.999", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 9, symbol: "F", name: "Fluorine", weight: "18.998", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 10, symbol: "Ne", name: "Neon", weight: "20.180", category: "noble-gas", color: "var(--noble-gas)"},
+      {num: 11, symbol: "Na", name: "Sodium", weight: "22.990", category: "alkali-metal", color: "var(--alkali-metal)"},
+      {num: 12, symbol: "Mg", name: "Magnesium", weight: "24.305", category: "alkaline-earth", color: "var(--alkaline-earth)"},
+      {num: 13, symbol: "Al", name: "Aluminum", weight: "26.982", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 14, symbol: "Si", name: "Silicon", weight: "28.085", category: "semimetal", color: "var(--semimetal)"},
+      {num: 15, symbol: "P", name: "Phosphorus", weight: "30.974", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 16, symbol: "S", name: "Sulfur", weight: "32.06", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 17, symbol: "Cl", name: "Chlorine", weight: "35.45", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 18, symbol: "Ar", name: "Argon", weight: "39.95", category: "noble-gas", color: "var(--noble-gas)"},
+      {num: 19, symbol: "K", name: "Potassium", weight: "39.098", category: "alkali-metal", color: "var(--alkali-metal)"},
+      {num: 20, symbol: "Ca", name: "Calcium", weight: "40.078", category: "alkaline-earth", color: "var(--alkaline-earth)"},
+      {num: 21, symbol: "Sc", name: "Scandium", weight: "44.956", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 22, symbol: "Ti", name: "Titanium", weight: "47.867", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 23, symbol: "V", name: "Vanadium", weight: "50.942", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 24, symbol: "Cr", name: "Chromium", weight: "51.996", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 25, symbol: "Mn", name: "Manganese", weight: "54.938", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 26, symbol: "Fe", name: "Iron", weight: "55.845", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 27, symbol: "Co", name: "Cobalt", weight: "58.933", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 28, symbol: "Ni", name: "Nickel", weight: "58.693", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 29, symbol: "Cu", name: "Copper", weight: "63.546", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 30, symbol: "Zn", name: "Zinc", weight: "65.38", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 31, symbol: "Ga", name: "Gallium", weight: "69.723", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 32, symbol: "Ge", name: "Germanium", weight: "72.630", category: "semimetal", color: "var(--semimetal)"},
+      {num: 33, symbol: "As", name: "Arsenic", weight: "74.922", category: "semimetal", color: "var(--semimetal)"},
+      {num: 34, symbol: "Se", name: "Selenium", weight: "78.971", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 35, symbol: "Br", name: "Bromine", weight: "79.904", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 36, symbol: "Kr", name: "Krypton", weight: "83.798", category: "noble-gas", color: "var(--noble-gas)"},
+      {num: 37, symbol: "Rb", name: "Rubidium", weight: "85.468", category: "alkali-metal", color: "var(--alkali-metal)"},
+      {num: 38, symbol: "Sr", name: "Strontium", weight: "87.62", category: "alkaline-earth", color: "var(--alkaline-earth)"},
+      {num: 39, symbol: "Y", name: "Yttrium", weight: "88.906", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 40, symbol: "Zr", name: "Zirconium", weight: "91.224", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 41, symbol: "Nb", name: "Niobium", weight: "92.906", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 42, symbol: "Mo", name: "Molybdenum", weight: "95.95", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 43, symbol: "Tc", name: "Technetium", weight: "98", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 44, symbol: "Ru", name: "Ruthenium", weight: "101.07", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 45, symbol: "Rh", name: "Rhodium", weight: "102.91", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 46, symbol: "Pd", name: "Palladium", weight: "106.42", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 47, symbol: "Ag", name: "Silver", weight: "107.87", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 48, symbol: "Cd", name: "Cadmium", weight: "112.41", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 49, symbol: "In", name: "Indium", weight: "114.82", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 50, symbol: "Sn", name: "Tin", weight: "118.71", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 51, symbol: "Sb", name: "Antimony", weight: "121.76", category: "semimetal", color: "var(--semimetal)"},
+      {num: 52, symbol: "Te", name: "Tellurium", weight: "127.60", category: "semimetal", color: "var(--semimetal)"},
+      {num: 53, symbol: "I", name: "Iodine", weight: "126.90", category: "nonmetal", color: "var(--nonmetal)"},
+      {num: 54, symbol: "Xe", name: "Xenon", weight: "131.29", category: "noble-gas", color: "var(--noble-gas)"},
+      {num: 55, symbol: "Cs", name: "Cesium", weight: "132.91", category: "alkali-metal", color: "var(--alkali-metal)"},
+      {num: 56, symbol: "Ba", name: "Barium", weight: "137.33", category: "alkaline-earth", color: "var(--alkaline-earth)"},
+      {num: 57, symbol: "La", name: "Lanthanum", weight: "138.91", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 58, symbol: "Ce", name: "Cerium", weight: "140.12", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 59, symbol: "Pr", name: "Praseodymium", weight: "140.91", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 60, symbol: "Nd", name: "Neodymium", weight: "144.24", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 61, symbol: "Pm", name: "Promethium", weight: "145", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 62, symbol: "Sm", name: "Samarium", weight: "150.36", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 63, symbol: "Eu", name: "Europium", weight: "151.96", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 64, symbol: "Gd", name: "Gadolinium", weight: "157.25", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 65, symbol: "Tb", name: "Terbium", weight: "158.93", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 66, symbol: "Dy", name: "Dysprosium", weight: "162.50", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 67, symbol: "Ho", name: "Holmium", weight: "164.93", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 68, symbol: "Er", name: "Erbium", weight: "167.26", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 69, symbol: "Tm", name: "Thulium", weight: "168.93", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 70, symbol: "Yb", name: "Ytterbium", weight: "173.05", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 71, symbol: "Lu", name: "Lutetium", weight: "174.97", category: "lanthanide", color: "var(--lanthanide)"},
+      {num: 72, symbol: "Hf", name: "Hafnium", weight: "178.49", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 73, symbol: "Ta", name: "Tantalum", weight: "180.95", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 74, symbol: "W", name: "Tungsten", weight: "183.84", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 75, symbol: "Re", name: "Rhenium", weight: "186.21", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 76, symbol: "Os", name: "Osmium", weight: "190.23", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 77, symbol: "Ir", name: "Iridium", weight: "192.22", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 78, symbol: "Pt", name: "Platinum", weight: "195.08", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 79, symbol: "Au", name: "Gold", weight: "196.97", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 80, symbol: "Hg", name: "Mercury", weight: "200.59", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 81, symbol: "Tl", name: "Thallium", weight: "204.38", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 82, symbol: "Pb", name: "Lead", weight: "207.2", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 83, symbol: "Bi", name: "Bismuth", weight: "208.98", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 84, symbol: "Po", name: "Polonium", weight: "209", category: "semimetal", color: "var(--semimetal)"},
+      {num: 85, symbol: "At", name: "Astatine", weight: "210", category: "semimetal", color: "var(--semimetal)"},
+      {num: 86, symbol: "Rn", name: "Radon", weight: "222", category: "noble-gas", color: "var(--noble-gas)"},
+      {num: 87, symbol: "Fr", name: "Francium", weight: "223", category: "alkali-metal", color: "var(--alkali-metal)"},
+      {num: 88, symbol: "Ra", name: "Radium", weight: "226", category: "alkaline-earth", color: "var(--alkaline-earth)"},
+      {num: 89, symbol: "Ac", name: "Actinium", weight: "227", category: "actinide", color: "var(--actinide)"},
+      {num: 90, symbol: "Th", name: "Thorium", weight: "232.04", category: "actinide", color: "var(--actinide)"},
+      {num: 91, symbol: "Pa", name: "Protactinium", weight: "231.04", category: "actinide", color: "var(--actinide)"},
+      {num: 92, symbol: "U", name: "Uranium", weight: "238.03", category: "actinide", color: "var(--actinide)"},
+      {num: 93, symbol: "Np", name: "Neptunium", weight: "237", category: "actinide", color: "var(--actinide)"},
+      {num: 94, symbol: "Pu", name: "Plutonium", weight: "244", category: "actinide", color: "var(--actinide)"},
+      {num: 95, symbol: "Am", name: "Americium", weight: "243", category: "actinide", color: "var(--actinide)"},
+      {num: 96, symbol: "Cm", name: "Curium", weight: "247", category: "actinide", color: "var(--actinide)"},
+      {num: 97, symbol: "Bk", name: "Berkelium", weight: "247", category: "actinide", color: "var(--actinide)"},
+      {num: 98, symbol: "Cf", name: "Californium", weight: "251", category: "actinide", color: "var(--actinide)"},
+      {num: 99, symbol: "Es", name: "Einsteinium", weight: "252", category: "actinide", color: "var(--actinide)"},
+      {num: 100, symbol: "Fm", name: "Fermium", weight: "257", category: "actinide", color: "var(--actinide)"},
+      {num: 101, symbol: "Md", name: "Mendelevium", weight: "258", category: "actinide", color: "var(--actinide)"},
+      {num: 102, symbol: "No", name: "Nobelium", weight: "259", category: "actinide", color: "var(--actinide)"},
+      {num: 103, symbol: "Lr", name: "Lawrencium", weight: "262", category: "actinide", color: "var(--actinide)"},
+      {num: 104, symbol: "Rf", name: "Rutherfordium", weight: "267", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 105, symbol: "Db", name: "Dubnium", weight: "268", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 106, symbol: "Sg", name: "Seaborgium", weight: "269", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 107, symbol: "Bh", name: "Bohrium", weight: "270", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 108, symbol: "Hs", name: "Hassium", weight: "277", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 109, symbol: "Mt", name: "Meitnerium", weight: "278", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 110, symbol: "Ds", name: "Darmstadtium", weight: "281", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 111, symbol: "Rg", name: "Roentgenium", weight: "282", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 112, symbol: "Cn", name: "Copernicium", weight: "285", category: "transition-metal", color: "var(--transition-metal)"},
+      {num: 113, symbol: "Nh", name: "Nihonium", weight: "286", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 114, symbol: "Fl", name: "Flerovium", weight: "289", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 115, symbol: "Mc", name: "Moscovium", weight: "290", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 116, symbol: "Lv", name: "Livermorium", weight: "293", category: "basic-metal", color: "var(--basic-metal)"},
+      {num: 117, symbol: "Ts", name: "Tennessine", weight: "294", category: "semimetal", color: "var(--semimetal)"},
+      {num: 118, symbol: "Og", name: "Oganesson", weight: "294", category: "noble-gas", color: "var(--noble-gas)"}
+    ];
+
+    // ===== DOM ELEMENTS =====
+    const elementsContainer = document.getElementById('elementsContainer');
+    const periodicTable = document.getElementById('periodicTable');
+    const searchInput = document.getElementById('elementSearch');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    let currentCategory = 'all';
+    let currentSearch = '';
+
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', function() {
+      generateAllElements();
+      generatePeriodicTable();
+      generateFBlockTables();
+      setupEventListeners();
+      setupMobileMenu();
+      
+      // Add loading state
+      setTimeout(() => {
+        document.body.classList.add('loaded');
+      }, 1000);
+    });
+
+    // ===== GENERATE ALL ELEMENTS =====
+    function generateAllElements() {
+      elementsContainer.innerHTML = '';
+      
+      elementsList.forEach(element => {
+        const elementDiv = document.createElement('div');
+        elementDiv.className = `element-item ${element.category}`;
+        elementDiv.dataset.category = element.category;
+        elementDiv.dataset.name = element.name.toLowerCase();
+        elementDiv.dataset.symbol = element.symbol.toLowerCase();
+        elementDiv.dataset.number = element.num;
+        
+        elementDiv.innerHTML = `
+          <div class="element-number">${element.num}</div>
+          <div class="element-symbol">${element.symbol}</div>
+          <div class="element-name">${element.name}</div>
+          <div class="element-weight">${element.weight} u</div>
+          <div class="element-category">${formatCategory(element.category)}</div>
+        `;
+        
+        elementDiv.addEventListener('click', () => showElementDetail(element.num));
+        elementsContainer.appendChild(elementDiv);
+      });
+    }
+
+    // ===== GENERATE REAL PERIODIC TABLE =====
+    function generatePeriodicTable() {
+      periodicTable.innerHTML = '';
+      
+      // Create grid with 10 rows and 18 columns
+      for (let row = 1; row <= 10; row++) {
+        for (let col = 1; col <= 18; col++) {
+          // Find if there's an element at this position
+          const elementPos = periodicTableLayout.find(pos => pos[0] === row && pos[1] === col);
+          
+          if (elementPos) {
+            const elementNum = elementPos[2];
+            const element = elementsList.find(e => e.num === elementNum);
+            
+            if (element) {
+              const ptElement = document.createElement('div');
+              ptElement.className = `pt-element ${element.category}`;
+              ptElement.style.backgroundColor = getCategoryColor(element.category);
+              ptElement.style.color = 'white';
+              ptElement.title = `${element.name} (${element.symbol})`;
+              
+              ptElement.innerHTML = `
+                <div class="pt-number">${element.num}</div>
+                <div class="pt-symbol">${element.symbol}</div>
+                <div class="pt-name">${element.name}</div>
+                <div class="pt-weight">${element.weight}</div>
+              `;
+              
+              ptElement.addEventListener('click', () => showElementDetail(element.num));
+              periodicTable.appendChild(ptElement);
+            }
+          } else {
+            // Create empty cell
+            const emptyCell = document.createElement('div');
+            emptyCell.className = 'pt-element empty';
+            periodicTable.appendChild(emptyCell);
+          }
+        }
+      }
+    }
+
+    // ===== GENERATE F-BLOCK TABLES (LANTHANIDES & ACTINIDES) =====
+    function generateFBlockTables() {
+      const periodicContainer = document.querySelector('.periodic-table-container');
+      
+      // Create container for f-block elements
+      const fBlockContainer = document.createElement('div');
+      fBlockContainer.className = 'f-block-container';
+      fBlockContainer.style.marginTop = '20px';
+      
+      // Add Lanthanides
+      const lanthanideLabel = document.createElement('div');
+      lanthanideLabel.className = 'f-block-label';
+      lanthanideLabel.textContent = '57-71';
+      fBlockContainer.appendChild(lanthanideLabel);
+      
+      fBlockElements.lanthanides.forEach(elementData => {
+        const [num, symbol, name, weight, category] = elementData;
+        const element = document.createElement('div');
+        element.className = `pt-element ${category}`;
+        element.style.backgroundColor = getCategoryColor(category);
+        element.style.color = 'white';
+        element.title = `${name} (${symbol})`;
+        
+        element.innerHTML = `
+          <div class="pt-number">${num}</div>
+          <div class="pt-symbol">${symbol}</div>
+          <div class="pt-name">${name}</div>
+          <div class="pt-weight">${weight}</div>
+        `;
+        
+        element.addEventListener('click', () => showElementDetail(num));
+        fBlockContainer.appendChild(element);
+      });
+      
+      periodicContainer.appendChild(fBlockContainer);
+      
+      // Add Actinides
+      const actinideContainer = document.createElement('div');
+      actinideContainer.className = 'f-block-container';
+      actinideContainer.style.marginTop = '10px';
+      
+      const actinideLabel = document.createElement('div');
+      actinideLabel.className = 'f-block-label';
+      actinideLabel.textContent = '89-103';
+      actinideContainer.appendChild(actinideLabel);
+      
+      fBlockElements.actinides.forEach(elementData => {
+        const [num, symbol, name, weight, category] = elementData;
+        const element = document.createElement('div');
+        element.className = `pt-element ${category}`;
+        element.style.backgroundColor = getCategoryColor(category);
+        element.style.color = 'white';
+        element.title = `${name} (${symbol})`;
+        
+        element.innerHTML = `
+          <div class="pt-number">${num}</div>
+          <div class="pt-symbol">${symbol}</div>
+          <div class="pt-name">${name}</div>
+          <div class="pt-weight">${weight}</div>
+        `;
+        
+        element.addEventListener('click', () => showElementDetail(num));
+        actinideContainer.appendChild(element);
+      });
+      
+      periodicContainer.appendChild(actinideContainer);
+    }
+
+    // ===== FORMAT CATEGORY NAME =====
+    function formatCategory(category) {
+      const categories = {
+        'alkali-metal': 'Alkali Metal',
+        'alkaline-earth': 'Alkaline Earth',
+        'transition-metal': 'Transition Metal',
+        'basic-metal': 'Basic Metal',
+        'semimetal': 'Semimetal',
+        'nonmetal': 'Nonmetal',
+        'noble-gas': 'Noble Gas',
+        'lanthanide': 'Lanthanide',
+        'actinide': 'Actinide'
+      };
+      return categories[category] || category;
+    }
+
+    // ===== GET CATEGORY COLOR =====
+    function getCategoryColor(category) {
+      const colors = {
+        'alkali-metal': '#e74c3c',
+        'alkaline-earth': '#f39c12',
+        'transition-metal': '#f1c40f',
+        'basic-metal': '#2ecc71',
+        'semimetal': '#3498db',
+        'nonmetal': '#9b59b6',
+        'noble-gas': '#8e44ad',
+        'lanthanide': '#16a085',
+        'actinide': '#27ae60'
+      };
+      return colors[category] || '#95a5a6';
+    }
+
+    // ===== SHOW ELEMENT DETAIL =====
+    function showElementDetail(elementNumber) {
+      const element = elementsDatabase[elementNumber];
+      const basicElement = elementsList.find(e => e.num === elementNumber);
+      const modalContent = document.getElementById('modalContent');
+      
+      if (element) {
+        // Show detailed information for elements with complete data
+        modalContent.innerHTML = `
+          <div class="modal-header">
+            <div class="modal-symbol" style="background: ${element.color}">${element.symbol}</div>
+            <div class="modal-info">
+              <h2>${element.name}</h2>
+              <span class="modal-category" style="background: ${element.color}">${formatCategory(element.category)}</span>
+              <p>Atomic Number: ${element.number} | Atomic Weight: ${element.weight} u</p>
+            </div>
+          </div>
+          
+          <div class="modal-body">
+            <div class="modal-section">
+              <h3><i class="fas fa-info-circle"></i> Description</h3>
+              <p>${element.description}</p>
+            </div>
+            
+            <div class="modal-section">
+              <h3><i class="fas fa-atom"></i> Properties</h3>
+              <ul class="property-list">
+                <li><span class="label">Group:</span> <span class="value">${element.group}</span></li>
+                <li><span class="label">Period:</span> <span class="value">${element.period}</span></li>
+                <li><span class="label">Block:</span> <span class="value">${element.block}</span></li>
+                <li><span class="label">State at 20°C:</span> <span class="value">${element.state}</span></li>
+                <li><span class="label">Melting Point:</span> <span class="value">${element.melting}</span></li>
+                <li><span class="label">Boiling Point:</span> <span class="value">${element.boiling}</span></li>
+                <li><span class="label">Density:</span> <span class="value">${element.density}</span></li>
+              </ul>
+            </div>
+            
+            <div class="modal-section">
+              <h3><i class="fas fa-industry"></i> Applications</h3>
+              <ul style="list-style: none; padding: 0;">
+                ${element.uses.map(use => `<li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: ${element.color};"></i> ${use}</li>`).join('')}
+              </ul>
+            </div>
+            
+            <div class="modal-section">
+              <h3><i class="fas fa-flask"></i> Key Characteristics</h3>
+              <ul style="list-style: none; padding: 0;">
+                ${element.properties.map(prop => `<li style="margin-bottom: 0.5rem;"><i class="fas fa-star" style="color: ${element.color};"></i> ${prop}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          
+          <div class="discovery-info">
+            <h3><i class="fas fa-history"></i> Discovery</h3>
+            <p>Discovered in ${element.discovered} by ${element.discoverer}.</p>
+          </div>
+        `;
+      } else if (basicElement) {
+        // For elements without detailed data, show basic info
+        modalContent.innerHTML = `
+          <div class="modal-header">
+            <div class="modal-symbol" style="background: ${basicElement.color}">${basicElement.symbol}</div>
+            <div class="modal-info">
+              <h2>${basicElement.name}</h2>
+              <span class="modal-category" style="background: ${basicElement.color}">${formatCategory(basicElement.category)}</span>
+              <p>Atomic Number: ${basicElement.num} | Atomic Weight: ${basicElement.weight} u</p>
+            </div>
+          </div>
+          
+          <div class="modal-body">
+            <div class="modal-section">
+              <h3><i class="fas fa-info-circle"></i> Basic Information</h3>
+              <p>${basicElement.name} (${basicElement.symbol}) is element number ${basicElement.num} in the periodic table with atomic weight ${basicElement.weight}. It belongs to the ${formatCategory(basicElement.category)} category.</p>
+            </div>
+            
+            <div class="modal-section">
+              <h3><i class="fas fa-flask"></i> Quick Facts</h3>
+              <ul class="property-list">
+                <li><span class="label">Symbol:</span> <span class="value">${basicElement.symbol}</span></li>
+                <li><span class="label">Atomic Number:</span> <span class="value">${basicElement.num}</span></li>
+                <li><span class="label">Atomic Weight:</span> <span class="value">${basicElement.weight} u</span></li>
+                <li><span class="label">Category:</span> <span class="value">${formatCategory(basicElement.category)}</span></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="discovery-info">
+            <h3><i class="fas fa-history"></i> Note</h3>
+            <p>Complete data for this element is being compiled. This element is part of the periodic table with atomic number ${basicElement.num}.</p>
+          </div>
+        `;
+      }
+      
+      document.getElementById('elementModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // ===== CLOSE MODAL =====
+    function closeModal() {
+      document.getElementById('elementModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // ===== FILTER ELEMENTS =====
+    function filterElements() {
+      const elements = document.querySelectorAll('.element-item');
+      
+      elements.forEach(element => {
+        const matchesCategory = currentCategory === 'all' || element.dataset.category === currentCategory;
+        const matchesSearch = currentSearch === '' || 
+          element.dataset.name.includes(currentSearch.toLowerCase()) ||
+          element.dataset.symbol.includes(currentSearch.toLowerCase()) ||
+          element.dataset.number.includes(currentSearch);
+        
+        if (matchesCategory && matchesSearch) {
+          element.style.display = 'flex';
+          element.style.animation = 'fadeUp 0.5s ease';
+        } else {
+          element.style.display = 'none';
+        }
+      });
+    }
+
+    // ===== SETUP EVENT LISTENERS =====
+    function setupEventListeners() {
+      // Filter buttons
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          currentCategory = this.dataset.category;
+          filterElements();
+        });
+      });
+
+      // Search input
+      searchInput.addEventListener('input', function() {
+        currentSearch = this.value.trim();
+        filterElements();
+      });
+
+      // Close modal when clicking outside
+      document.getElementById('elementModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeModal();
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeModal();
+        }
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Close mobile menu after clicking
+            if (window.innerWidth <= 992) {
+              document.querySelector('.nav-links').classList.remove('active');
+            }
+          }
+        });
+      });
+
+      // Back to top button
+      const backToTopButton = document.querySelector('.back-to-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTopButton.classList.add('visible');
+        } else {
+          backToTopButton.classList.remove('visible');
+        }
+      });
+    }
+
+    // ===== SETUP MOBILE MENU =====
+    function setupMobileMenu() {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+      
+      if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+          mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? 
+            '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            navLinks.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+          }
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 992) {
+            navLinks.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+          }
+        });
+      }
+    }
+
+    // ===== SCROLL TO TOP =====
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
